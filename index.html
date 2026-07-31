@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ellen Zhao — Email Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F4EF;
+    --bg-alt: #ECEAE2;
+    --paper: #FFFFFF;
+    --paper-dim: #F1EFE8;
+    --gold: #3B4EFF;
+    --gold-dim: #A6AEFA;
+    --oxblood: #FF5A3C;
+    --ink: #16181D;
+    --ink-dim: #5B5F6A;
+    --line: rgba(22,24,29,0.12);
+    --radius: 3px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(59,78,255,0.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--gold); color:#fff;}
+
+  /* ---------- masthead ---------- */
+  header.masthead{
+    max-width:1100px;
+    margin:0 auto;
+    padding:76px 32px 48px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 18px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(40px, 7vw, 74px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    margin:0 0 22px;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--gold);
+  }
+  .deck{
+    max-width:560px;
+    font-size:16.5px;
+    line-height:1.65;
+    color:var(--ink-dim);
+    margin:0 0 30px;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+  }
+  .meta-row a{
+    color:var(--paper);
+    border-bottom:1px solid var(--gold-dim);
+    text-decoration:none;
+    padding-bottom:1px;
+  }
+  .meta-row a:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* ---------- intro strip ---------- */
+  .intro{
+	text-align: left;
+	max-width:1100px;
+    margin:0 auto;
+    padding:44px 32px 8px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:44px;
+  }
+  .intro h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:20px;
+    color:var(--gold);
+    margin:0 0 10px;
+  }
+  .intro p{
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--ink-dim);
+    margin:0;
+  }
+
+  /* ---------- catalog grid ---------- */
+  section.catalog{
+    max-width:1100px;
+    margin:0 auto;
+    padding:56px 32px 100px;
+  }
+  .catalog-heading{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .catalog-heading h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:28px;
+    margin:0;
+  }
+  .catalog-heading span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+
+  .card{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold-dim);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,0.6);
+  }
+  .card:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  .thumb-wrap{
+    position:relative;
+    height:230px;
+    overflow:hidden;
+    background:var(--paper-dim);
+  }
+  .thumb-wrap img{
+    width:100%;
+    display:block;
+    object-fit:cover;
+    object-position:top center;
+    height:100%;
+    filter:saturate(0.96);
+    transition:transform .6s ease;
+  }
+  .card:hover .thumb-wrap img{ transform:scale(1.035); }
+
+  .thumb-wrap::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(22,24,29,0) 65%, rgba(22,24,29,0.16) 100%);
+  }
+
+  .no{
+    position:absolute;
+    top:12px; left:12px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:var(--bg);
+    background:var(--gold);
+    padding:3px 8px;
+    border-radius:2px;
+    z-index:2;
+  }
+
+  .catalog-tag{
+    padding:18px 18px 20px;
+    border-top:1px dashed var(--line);
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .tag-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:19px;
+    line-height:1.25;
+    margin:0;
+  }
+  .tag-sub{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0;
+  }
+  .tag-desc{
+    font-size:13px;
+    line-height:1.6;
+    color:var(--ink-dim);
+    margin:2px 0 4px;
+  }
+  .tag-fields{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 0;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-dim);
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    margin-top:auto;
+  }
+  .tag-fields span{
+    display:flex;
+    align-items:center;
+  }
+  .tag-fields span:not(:last-child)::after{
+    content:"·";
+    margin:0 8px;
+    color:var(--gold-dim);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+  }
+  .footer-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:48px 32px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .footer-inner h3{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+    margin:0 0 8px;
+    color:var(--gold);
+  }
+  .footer-inner p{
+    font-size:13px;
+    color:var(--ink-dim);
+    margin:0;
+  }
+  .footer-links{
+    display:flex;
+    gap:22px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+  }
+  .footer-links a{
+    text-decoration:none;
+    border-bottom:1px solid var(--gold-dim);
+    padding-bottom:2px;
+  }
+  .footer-links a:hover{color:var(--gold); border-color:var(--gold);}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(10,8,6,0.92);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:48px 20px;
+    overflow-y:auto;
+    z-index:100;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox-panel{
+    max-width:640px;
+    width:100%;
+    background:var(--paper);
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 40px 90px -20px rgba(0,0,0,0.7);
+  }
+  .lightbox-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 18px;
+    background:var(--bg-alt);
+    color:var(--ink);
+  }
+  .lightbox-bar span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .lightbox-close{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--ink);
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    line-height:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .lightbox-close:hover{background:var(--oxblood); border-color:var(--oxblood); color:#fff;}
+  .lightbox-panel img{
+    width:100%;
+    display:block;
+  }
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .intro{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr;}
+    header.masthead{padding:56px 22px 36px;}
+    .intro, section.catalog, .footer-inner{padding-left:22px; padding-right:22px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <p class="eyebrow">Email Design &amp; Development — Portfolio</p>
+  <h1>Ellen Zhao<br><em>Campaign work, catalogued.</em></h1>
+  <p class="deck">Selected email campaigns designed and built for Simon &amp; Schuster — seasonal roundups, title launches, and imprint newsletters, coded by hand for consistent rendering across major email clients.</p>
+  <div class="meta-row">
+    <a href="mailto:ellenzhao2000@gmail.com" style="color: #868890;">ellenzhao2000@gmail.com</a>
+    <span>310.922.8644</span>
+    <span>Los Angeles, CA</span>
+  </div>
+</header>
+
+<section class="intro">
+  <div>
+	<div class="catalog-heading">
+    <h2>What I do</h2>
+	  </div>
+    <p>I design and code responsive marketing emails end to end — layout, copy support, HTML/CSS builds, QA across clients, and send management in Salesforce Marketing Cloud. Currently building 35+ campaigns a month at Simon &amp; Schuster.</p>
+  </div>
+</section>
+
+<section class="catalog">
+  <div class="catalog-heading">
+    <h2>Selected campaigns</h2>
+    <span>06 entries</span>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <article class="card" data-full="images/summerween.png" data-title="Summerween" tabindex="0">
+      <div class="thumb-wrap">
+        <span class="no">No. 01</span>
+        <img src="images/thumbs/summerween.png" alt="Summerween seasonal horror roundup email" loading="lazy">
+      </div>
+      <div class="catalog-tag">
+        <p class="tag-sub">Seasonal Roundup</p>
+        <h3 class="tag-title">Summerween</h3>
+        <p class="tag-desc">Cross-genre horror roundup spanning frontlist titles from Stephen King, Alice Hoffman, and Tananarive Due, plus embedded video and a themed category footer.</p>
+        <div class="tag-fields">
+          <span>Client: S&amp;S</span>
+          <span>Design + Build</span>
+          <span>Horror / Thriller</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-full="images/forsaken-prophecy.png" data-title="A Forsaken Prophecy" tabindex="0">
+      <div class="thumb-wrap">
+        <span class="no">No. 02</span>
+        <img src="images/thumbs/forsaken-prophecy.png" alt="A Forsaken Prophecy book launch email" loading="lazy">
+      </div>
+      <div class="catalog-tag">
+        <p class="tag-sub">Title Launch</p>
+        <h3 class="tag-title">A Forsaken Prophecy</h3>
+        <p class="tag-desc">Launch send for Stacey McEwan's romantasy sequel — retailer buy buttons, embedded audio excerpt, review pull-quotes, and a tour-dates graphic.</p>
+        <div class="tag-fields">
+          <span>Client: S&amp;S</span>
+          <span>Design + Build</span>
+          <span>Romantasy</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-full="images/staff-picks-april.png" data-title="S&S Staff Picks — April" tabindex="0">
+      <div class="thumb-wrap">
+        <span class="no">No. 03</span>
+        <img src="images/thumbs/staff-picks-april.png" alt="Simon and Schuster staff picks April newsletter" loading="lazy">
+      </div>
+      <div class="catalog-tag">
+        <p class="tag-sub">Monthly Newsletter</p>
+        <h3 class="tag-title">Staff Picks — April</h3>
+        <p class="tag-desc">Long-form monthly digest spanning Library Week, Poetry Month, teen reads, and audiobook deals — nine distinct modules built for reuse across future sends.</p>
+        <div class="tag-fields">
+          <span>Client: S&amp;S</span>
+          <span>Design + Build</span>
+          <span>Multi-genre</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-full="images/solstice-equinox.png" data-title="Solstice — Spring Equinox" tabindex="0">
+      <div class="thumb-wrap">
+        <span class="no">No. 04</span>
+        <img src="images/thumbs/solstice-equinox.png" alt="Solstice imprint Spring Equinox newsletter" loading="lazy">
+      </div>
+      <div class="catalog-tag">
+        <p class="tag-sub">Imprint Newsletter</p>
+        <h3 class="tag-title">Solstice — Spring Equinox</h3>
+        <p class="tag-desc">Full dark-mode build for the Solstice SFF imprint, with a custom starfield background, special-edition pre-orders, and a signup module for a lead title.</p>
+        <div class="tag-fields">
+          <span>Client: S&amp;S UK</span>
+          <span>Design + Build</span>
+          <span>Sci-Fi / Fantasy</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-full="images/gift-card-holiday.png" data-title="Holiday Gift Card" tabindex="0">
+      <div class="thumb-wrap">
+        <span class="no">No. 05</span>
+        <img src="images/thumbs/gift-card-holiday.png" alt="Holiday gift card redemption email" loading="lazy">
+      </div>
+      <div class="catalog-tag">
+        <p class="tag-sub">Lifecycle / Promo</p>
+        <h3 class="tag-title">Holiday Gift Card</h3>
+        <p class="tag-desc">Short-form post-holiday send prompting gift-card recipients toward genre picks — built lean for fast load and a single clear next action.</p>
+        <div class="tag-fields">
+          <span>Client: S&amp;S</span>
+          <span>Design + Build</span>
+          <span>Lifecycle</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-full="images/jane-austen.png" data-title="Books Inspired by Jane Austen" tabindex="0">
+      <div class="thumb-wrap">
+        <span class="no">No. 06</span>
+        <img src="images/thumbs/jane-austen.png" alt="Books inspired by Jane Austen anniversary email" loading="lazy">
+      </div>
+      <div class="catalog-tag">
+        <p class="tag-sub">Anniversary Campaign</p>
+        <h3 class="tag-title">Jane Austen at 250</h3>
+        <p class="tag-desc">Editorial-style roundup for Austen's 250th, pairing retellings and influences with an embedded book trailer and a Regency-series cross-sell block.</p>
+        <div class="tag-fields">
+          <span>Client: S&amp;S</span>
+          <span>Design + Build</span>
+          <span>Romance / Classics</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3>Let's talk email.</h3>
+      <p>Available for full-time and freelance work.</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:ellenzhao2000@gmail.com">Email</a>
+      <a href="#" id="top-link">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-panel">
+    <div class="lightbox-bar">
+      <span id="lightbox-title"></span>
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+<script>
+  const grid = document.getElementById('grid');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  function openLightbox(card){
+    lightboxImg.src = card.dataset.full;
+    lightboxImg.alt = card.dataset.title;
+    lightboxTitle.textContent = card.dataset.title;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    lightboxImg.src = '';
+  }
+
+  grid.addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if(card) openLightbox(card);
+  });
+  grid.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      const card = e.target.closest('.card');
+      if(card){ e.preventDefault(); openLightbox(card); }
+    }
+  });
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
+
+  document.getElementById('top-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
